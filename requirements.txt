@@ -1,0 +1,17 @@
+# Python 3.14.4 — versions exactes utilisées pour notebook_python.ipynb
+# Installation : python -m venv venv && venv\Scripts\pip install -r requirements.txt
+arch==8.0.0
+ipykernel==7.4.0
+jupyter==1.1.1
+matplotlib==3.11.2
+nbconvert==7.17.1
+numpy==2.5.3
+pandas==3.0.6
+pmdarima==2.1.1
+prophet==1.4.0
+scikit-learn==1.9.1
+scipy==1.18.1
+seaborn==0.13.2
+statsmodels==0.15.0
+tensorflow==2.22.0rc0
+ucimlrepo==0.0.7
