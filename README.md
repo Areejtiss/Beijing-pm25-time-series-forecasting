@@ -194,7 +194,7 @@ Le rapport complet : [`rapport/rapport_PM25_Dongsi.pdf`](rapport/rapport_PM25_Do
 
 ## Auteurs
 
-**Arij Tiss** · **Achraf Gharbi** · **Iyed Ouerghi** — encadrement : A. Dhouibi (TEK-UP, 2026).
+**Arij Tiss**  — encadrement : A. Dhouibi (TEK-UP, 2026).
 
 ## Références
 
