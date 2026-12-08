@@ -1,0 +1,16 @@
+# Environnement Python local (recréable avec : pip install -r requirements.txt)
+venv/
+__pycache__/
+
+# Copies automatiques de Jupyter
+.ipynb_checkpoints/
+
+# Fichiers de session R
+.Rhistory
+.RData
+.Rproj.user/
+Rplots.pdf
+
+# Fichiers temporaires de Word / Office
+~$*
+*.tmp

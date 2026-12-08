@@ -23,7 +23,9 @@ Les figures sont enregistrées dans `figures/` et reprises dans le rapport.
 pkgs <- c("forecast", "tseries", "urca", "vars", "rugarch", "FinTS", "lmtest", "moments", "torch", "prophet")
 manquants <- pkgs[!vapply(pkgs, requireNamespace, logical(1), quietly = TRUE)]
 if (length(manquants) > 0) install.packages(manquants, repos = "https://cloud.r-project.org")
-invisible(lapply(pkgs, library, character.only = TRUE))
+# Messages de chargement et avertissements de version (« compilé avec R 4.6.2 ») masqués : sans effet sur
+# les résultats, et Jupyter les afficherait en rouge (il ignore les options message/warning de knitr)
+suppressPackageStartupMessages(suppressWarnings(invisible(lapply(pkgs, library, character.only = TRUE))))
 if (!torch_is_installed()) install_torch()          # 1er passage : télécharge libtorch (~200 Mo)
 
 SEED <- 42
@@ -231,7 +233,10 @@ de périodes polluées : des journées de vent du nord, pas des erreurs de capte
 ```{r stationnarite}
 # ADF (H0 : racine unitaire) et KPSS (H0 : stationnarité) ont des hypothèses opposées : on croise les deux
 test_st <- function(x, nom) {
-  adf <- adf.test(x)$p.value; kc <- kpss.test(x, null = "Level")$p.value; kt <- kpss.test(x, null = "Trend")$p.value
+  # tseries borne les p-values à [0,01 ; 0,1] et le signale par un avertissement : on le masque (attendu)
+  adf <- suppressWarnings(adf.test(x)$p.value)
+  kc <- suppressWarnings(kpss.test(x, null = "Level")$p.value)
+  kt <- suppressWarnings(kpss.test(x, null = "Trend")$p.value)
   concl <- if (adf < 0.05 && kc > 0.05) "Stationnaire" else if (adf < 0.05 && kt > 0.05) "Stationnaire autour d'une tendance" else
     if (adf >= 0.05 && kc < 0.05) "Non stationnaire" else "Ambigu"
   data.frame(Serie = nom, ADF_p = round(adf, 4), KPSS_niveau_p = round(kc, 4), KPSS_tendance_p = round(kt, 4), Conclusion = concl)
@@ -608,7 +613,8 @@ mp <- fit.prophet(mp, data.frame(ds = train$date, y = log(train$PM25)))
 cat("Durée d'estimation :", round(as.numeric(Sys.time() - t0, units = "secs"), 1), "s\n")
 fc_p <- predict(mp, data.frame(ds = dj$date))
 
-trace("12_prophet_composantes.png", function() prophet_plot_components(mp, fc_p), l = 10, h = 10)
+# suppressWarnings : prophet utilise aes_string(), déprécié dans ggplot2 (avertissement interne au package)
+trace("12_prophet_composantes.png", function() suppressWarnings(prophet_plot_components(mp, fc_p)), l = 10, h = 10)
 # Pas de dynamique autorégressive : la prévision d'un jour ne dépend pas de l'origine
 prev[["Prophet"]] <- t(sapply(origines, function(o) exp(fc_p$yhat[(o + 1):(o + H)])))
 ```
